@@ -7,5 +7,6 @@ export const chapters = {
   Motion: 'What moves, and how heavy it feels.',
   Camera: 'What the lens and the film do.',
   Style: 'When it should not look real.',
-  'Clean picture': 'What flickers, repeats or slows down.',
+  'Clean picture': 'What flickers, repeats or breaks.',
+  Speed: 'How to keep all of this fast.',
 };

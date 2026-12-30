@@ -3,8 +3,8 @@ name: Roughness map
 chapter: Surface
 cost: Low
 sees: 'A surface is evenly shiny, like it was just made.'
-before: 'An old tavern wooden floor and bar counter with one perfectly uniform dull sheen everywhere, window light'
-after: 'Vary the shine: polished glossy worn paths, wet ring marks, dull dusty corners and smudges, colours unchanged'
+before: 'A wooden table, a metal mug and spilled water that all have the same dull shine'
+after: 'The water is a mirror, the metal has worn shiny spots and the wood is matte'
 ---
 
 A roughness map says how blurry reflections are at each spot. Fingerprints, puddles and worn patches are mostly roughness, not colour.

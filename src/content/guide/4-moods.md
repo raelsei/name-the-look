@@ -54,3 +54,21 @@ Each recipe names the techniques and what to set them to. Apply them one at a ti
 - [Limited palette](../terms/60-colour-palette.md): plan it before you model
 - [Squash and stretch](../terms/45-squash-and-stretch.md): on everything alive
 - No grain, no film look, no realistic textures
+
+## Old autumn forest
+
+- [Erosion](../terms/84-erosion.md): gives the ground its slopes and gullies
+- [Variation](../terms/87-variation.md): no two trees alike
+- [Ground cover](../terms/86-ground-cover.md): leaves and twigs, thickest around the trunks
+- [Snow and moss cover](../terms/89-snow-cover.md): moss on everything that faces up
+- [Light cookie](../terms/30-light-cookie.md): sunlight broken by leaves
+- [Volumetric fog](../terms/35-volumetric-fog.md): thin, only where the sun comes through
+- [Ambient life](../terms/96-ambient-life.md): birds, butterflies, falling leaves
+
+## Water that looks real
+
+- [Reflections](../terms/28-reflections.md): the water shows the sky, not its own colour
+- [Waves](../terms/37-water-waves.md): large slow ones first, small ripples on top
+- [Water depth and foam](../terms/38-water-depth.md): clear at the edge, dark further out
+- [Wet surfaces](../terms/40-wetness.md): stones at the shore are darker and shinier
+- [Caustics](../terms/39-caustics.md): only in shallow water

@@ -24,3 +24,5 @@ Add clouds from layered noise. Start with a cheap flat layer that moves. Only st
 ## Watch out
 
 Starting with the expensive version. In most games clouds are background.
+
+On a slow device use two flat cloud layers that slide over the sky at different speeds. It costs almost nothing.

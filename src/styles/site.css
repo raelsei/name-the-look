@@ -136,9 +136,9 @@ footer a { padding: .3rem 0; }
 
 /* Art styles: plain radio buttons choose the picture, so it works without JavaScript. */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.styles { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.styles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .styles input { position: absolute; opacity: 0; pointer-events: none; }
-.style { grid-area: 3 / 1 / 4 / -1; display: grid; grid-template-rows: min(62svh, 56vw) auto; visibility: hidden; opacity: 0; transition: opacity .35s var(--out), visibility 0s .35s; }
+.style { grid-area: 4 / 1 / 5 / -1; display: grid; grid-template-rows: min(58svh, 56vw) auto; visibility: hidden; opacity: 0; transition: opacity .35s var(--out), visibility 0s .35s; }
 .styles input:checked + .style { visibility: visible; opacity: 1; transition: opacity .35s var(--out); }
 .styles label { padding: .95rem .8rem; background: var(--ink); color: #fff; font: 650 1.05rem/1.15 Anybody, sans-serif; font-variation-settings: 'wdth' 90; text-align: center; cursor: pointer; }
 .styles label:hover { background: #3a3733; }
@@ -151,7 +151,7 @@ footer a { padding: .3rem 0; }
 @media (max-width: 799px) {
   .styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .styles label { display: grid; place-items: center; padding: .7rem .3rem; font-size: .9rem; }
-  .style { grid-row: 5; grid-template-rows: 56vw auto; }
+  .style { grid-row: 6; grid-template-rows: 56vw auto; }
   .about { display: block; }
   .about .lead { margin-top: .6rem; }
 }

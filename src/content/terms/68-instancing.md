@@ -1,6 +1,6 @@
 ---
 name: Instancing
-chapter: Clean picture
+chapter: Speed
 cost: Saves time
 sees: 'A thousand trees bring the game to a halt.'
 before: 'A hillside with only a dozen identical trees and a lot of empty ground'

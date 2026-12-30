@@ -5,7 +5,7 @@ import Page from '../layouts/Page.astro';
 import { base, stylePicture, styles } from '../guide.js';
 const all = await Promise.all(styles.map(async s => ({ ...s, Content: (await render(s.entry)).Content })));
 ---
-<Page title="Art styles: Name the look" description="The same game scene in twelve art styles, with how each one is made, what it fits and how much work it is." image={stylePicture('realistic').src} edit="src/content/styles">
+<Page title="Art styles: Name the look" description="The same game scene in fifteen art styles, with how each one is made, what it fits and how much work it is." image={stylePicture('realistic').src} edit="src/content/styles">
   <h1 class="sr">Art styles</h1>
   <form class="styles" aria-label="Art style">
     {all.map(({ Content, ...s }, i) => (

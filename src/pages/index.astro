@@ -8,7 +8,7 @@ const hero = terms.find(t => t.slug === 'volumetric-fog');
 const lead = { ...hero, sees: '“Make it look better.”', name: '“Add volumetric fog.”' };
 const tries = ['flat', 'plastic', 'float', 'water', 'slow', 'flicker'];
 ---
-<Page title="Name the look: 68 techniques for better game graphics" description="Say what looks wrong and find the technique that fixes it. 68 game graphics techniques, each with a before and after picture and a request you can give to an AI." image={picture(hero.slug, 'after').src}>
+<Page title={`Name the look: ${terms.length} techniques for better game graphics`} description={`Say what looks wrong and find the technique that fixes it. ${terms.length} game graphics techniques, each with a before and after picture and a request you can give to an AI.`} image={picture(hero.slug, 'after').src}>
   <div class="hero"><Compare term={lead} Tag="p" /></div>
   <div class="intro">
     <h1>An AI can fix your game’s graphics once you know the word for it.</h1>

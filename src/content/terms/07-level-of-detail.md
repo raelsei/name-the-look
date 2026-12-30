@@ -1,10 +1,10 @@
 ---
 name: Level of detail
-chapter: Shape
+chapter: Speed
 cost: Saves time
 sees: 'The game slows down when a lot is in view.'
-before: 'A wide valley with hundreds of trees and houses shown as a dense glowing wireframe with the same extreme triangle density near and far'
-after: 'Keep dense wireframe only near the camera, with clearly fewer and larger triangles on the distant trees and houses'
+before: 'A row of statues shown as wireframes, all with the same dense triangles'
+after: 'The same row, with fewer and larger triangles on each statue further away'
 ---
 
 Level of detail swaps a model for a simpler one when it is far away. A tree covering 20 pixels does not need 20,000 triangles.

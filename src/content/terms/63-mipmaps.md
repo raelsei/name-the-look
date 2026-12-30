@@ -1,6 +1,6 @@
 ---
 name: Mipmaps and filtering
-chapter: Clean picture
+chapter: Speed
 cost: Saves time
 sees: 'Distant floors shimmer or turn to mush.'
 before: 'An endless black and white tiled floor to the horizon where the distance breaks into noisy moire patterns'

@@ -3,7 +3,7 @@ title: About this guide
 line: What is real here, and what is only a picture.
 ---
 
-**The pictures are illustrations.** Gemini drew most pairs as one image with two halves. Six are real image operations on such a picture: dithering, 3D pixel art, colour banding, anti-aliasing, motion blur and texel density. The differences are exaggerated so you can see them. None of the pictures is a screenshot from an engine, and yours will look different.
+**The pictures are illustrations.** Gemini drew most pairs as one image with two halves. Eight are real image operations on such a picture: dithering, 3D pixel art, colour banding, anti-aliasing, motion blur, texel density, render scale and heat haze. The differences are exaggerated so you can see them. None of the pictures is a screenshot from an engine, and yours will look different.
 
 **The setting names are real.** Names in `code style` for Godot and three.js were checked against Godot 4.8 and three.js r188. Shader names such as `VERTEX` come from Godot's shader language. Blender names are from version 5.3. Names change between versions, so ask your AI to check them against the version you use.
 
