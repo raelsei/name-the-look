@@ -25,4 +25,4 @@ Then describe what looks wrong in your game. Claude finds the technique, reads i
 
 ## Change it
 
-Each technique is one Markdown file. Correct it, add to it and send a pull request. Text and code are under the MIT licence. The fonts, Anybody and Atkinson Hyperlegible Next, are under the SIL Open Font License.
+Each technique is one Markdown file. Correct it, add to it and send a pull request. Text and code are under the MIT licence. The fonts, Gabarito and Atkinson Hyperlegible Next, are under the SIL Open Font License.

@@ -2,15 +2,15 @@
 import { Image } from 'astro:assets';
 import { picture } from '../guide.js';
 const { term } = Astro.props;
-const set = { widths: [420, 750, 1344], sizes: '(max-width: 700px) 100vw, 50vw', alt: '' };
+const set = { widths: [320, 640], sizes: '(max-width: 700px) 50vw, 20rem', alt: '' };
 ---
 <div class="tile" data-words={`${term.name} ${term.sees}`.toLowerCase()} data-cost={term.cost} data-slug={term.slug} data-name={term.name}>
-<a href={term.href}>
-  <span class="frame">
-    <Image src={picture(term.slug, 'before')} {...set} />
-    <Image class="with" src={picture(term.slug, 'after')} {...set} />
-  </span>
-  <span class="sees">{term.sees}</span>
-  <strong class="name">{term.name}</strong>
-</a>
+  <a href={term.href}>
+    <span class="frame">
+      <Image src={picture(term.slug, 'before')} {...set} />
+      <Image class="with" src={picture(term.slug, 'after')} {...set} />
+    </span>
+    <strong class="name">{term.name}</strong>
+    <span class="sees">{term.sees}</span>
+  </a>
 </div>

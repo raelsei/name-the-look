@@ -7,7 +7,7 @@ import { live, looks } from '../live/list.js';
 const rows = live.map(l => ({ ...l, t: terms.find(t => t.slug === l.slug) }));
 const groups = [...Object.keys(chapters).map(name => [name, rows.filter(r => !r.extra && r.t.chapter === name)]), ['Change the whole look', rows.filter(r => r.extra)]].filter(([, l]) => l.length);
 ---
-<Page title="Try it live: Name the look" description={`A real 3D scene in your browser. Switch ${live.length} graphics techniques on and off, change the time of day and see what each one does.`} image={cover.src}>
+<Page title="Try it live: Name the look" description={`A real 3D scene in your browser. Switch ${live.length} graphics techniques on and off, change the time of day and see what each one does.`} image={cover.src} dock={false}>
   <div class="lab">
     <section class="stage" id="stage" aria-label="Live scene">
       <canvas id="view" role="img" aria-label="A wooden hut with a dock and a boat by a lake, drawn live. Drag to look around."></canvas>
@@ -20,17 +20,17 @@ const groups = [...Object.keys(chapters).map(name => [name, rows.filter(r => !r.
         <label><span>Show without</span><input type="range" id="split" min="0" max="100" value="0" aria-label="How much of the picture shows the scene without any technique"></label>
       </div>
     </section>
-    <form class="panel" id="switches" autocomplete="off">
+    <form class="switches" id="switches" autocomplete="off">
       <h1>Try it live</h1>
       <p>One small scene, drawn by your own device. Drag it to look around.</p>
       <p class="kits">{Object.keys(looks).map(l => <button type="button" data-look={l} aria-pressed="false">{l}</button>)}</p>
-      <p class="acts"><button type="button" class="solid" id="play">Build it up</button> <button type="button" id="none">Everything off</button> <b id="total" role="status"></b></p>
+      <p class="acts"><button type="button" class="btn" id="play">Build it up</button> <button type="button" id="none">Everything off</button> <b id="total" role="status"></b></p>
       {groups.map(([name, list]) => (
         <fieldset><legend>{name}</legend><ul>
           {list.map(({ t }) => <li data-sees={t.sees} data-name={t.name}><label><input type="checkbox" value={t.slug}><span>{t.name}</span></label><a href={t.href} aria-label={`Read about ${t.name}`}>Read</a></li>)}
         </ul></fieldset>
       ))}
-      <p class="acts end"><button type="button" class="solid" id="tolist" data-href={`${base}list/`} disabled>Put these on my list</button> <button type="button" id="link">Copy a link to this view</button> <button type="button" id="photo">Save the picture</button> <label><input type="checkbox" id="still"> Stop all movement</label></p>
+      <p class="acts end"><button type="button" class="btn" id="tolist" data-href={`${base}list/`} disabled>Put these on my list</button> <button type="button" id="link">Copy a link to this view</button> <button type="button" id="photo">Save the picture</button> <label><input type="checkbox" id="still"> Stop all movement</label></p>
     </form>
   </div>
   <article class="text">

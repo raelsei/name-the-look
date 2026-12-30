@@ -28,12 +28,13 @@ vec3 viewPos(vec2 u, float d){ vec4 p = uInv * vec4(vec3(u, d) * 2. - 1., 1.); r
 float dither(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }`;
 const pass = (fragmentShader, uniforms) => { const q = new FullScreenQuad(new THREE.ShaderMaterial({ vertexShader: VERT, fragmentShader: `varying vec2 vUv;\n${fragmentShader}`, uniforms: Object.fromEntries(Object.entries(uniforms).map(([k, v]) => [k, v?.isShared ? v.ref : { value: v }])), depthTest: false, depthWrite: false })); q.u = q.material.uniforms; return q; };
 
-export function start(canvas, { small, onFrame }) {
+export function start(canvas, { small, home, onFrame }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.info.autoReset = false;
   const w = build({ small }), camera = new THREE.PerspectiveCamera(38, 1, .1, 900), controls = new OrbitControls(camera, canvas);
   camera.layers.enable(1);
   Object.assign(controls, { enableDamping: true, dampingFactor: .06, enablePan: false, minDistance: 7, maxDistance: 24, minPolarAngle: .75, maxPolarAngle: 1.53, minAzimuthAngle: -.9, maxAzimuthAngle: 1.15, rotateSpeed: .5 });
+  controls.enableZoom = !home;
   controls.target.set(-1, 1.75, .5); camera.position.set(7.6, 2.7, 17.5); controls.update();
 
   const rt = (o = {}) => new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, depthBuffer: false, ...o });
@@ -132,7 +133,10 @@ export function start(canvas, { small, onFrame }) {
     const box = canvas.parentElement.getBoundingClientRect(); if (!box.width || !box.height) return;
     const px = Math.min(devicePixelRatio, small ? 1.4 : 1.75) * scale;
     renderer.setPixelRatio(px); renderer.setSize(box.width, box.height, false);
-    [W, H] = [canvas.width, canvas.height]; camera.aspect = W / H; camera.fov = W < H * 1.2 ? 50 : 38; camera.updateProjectionMatrix();
+    [W, H] = [canvas.width, canvas.height]; camera.aspect = W / H; camera.fov = W < H * 1.2 ? 50 : home ? 34 : 38;
+    // On the home page the words are on the left (or below, on a phone), so the hut moves out of their way.
+    if (home) W > H ? camera.setViewOffset(W, H, -W * .17, H * .03, W, H) : camera.setViewOffset(W, H, 0, H * .2, W, H);
+    camera.updateProjectionMatrix();
     const k = has('render-scale') ? .6 : 1, a = Math.max(2, Math.round(W * k)), b = Math.max(2, Math.round(H * k)), ha = a >> 1, hb = b >> 1;
     T.before.setSize(W, H); T.hard.setSize(a, b); T.soft.setSize(a, b); T.a.setSize(a, b); T.b.setSize(a, b); T.half.setSize(ha, hb); bloom.setSize(a, b);
     half.u.uPx.value.set(1 / ha, 1 / hb); half.u.uAspect.value = a / b; air.u.uPx.value.set(1 / a, 1 / b); lens.u.uPx.value.set(1 / a, 1 / b); lens.u.uMax.value = b / 95; last.u.uSize.value.set(W, H);
@@ -167,7 +171,7 @@ export function start(canvas, { small, onFrame }) {
       last.u.tScene.value = out.texture; last.u.tDepth.value = main.depthTexture;
     }
     Object.assign(last.u.uTone, { value: +has('tone-mapping') }); last.u.uGrade.value = +has('colour-grading'); last.u.uFilm.value = +has('film-effects'); last.u.uPixel.value = +has('pixel-art-3d'); last.u.uDither.value = +has('dithering'); last.u.uLine.value = +has('outlines');
-    last.u.uExposure.value = 1 + now.night * (now.power < 1 ? .5 : .1); last.u.uSplit.value = split; last.u.tBefore.value = T.before.texture;
+    last.u.uExposure.value = 1 + now.night * (now.power < 1 ? .5 : .1) + (1 - now.night) * .4 * THREE.MathUtils.smoothstep(now.el, 9, 34); last.u.uSplit.value = split; last.u.tBefore.value = T.before.texture;
     renderer.setRenderTarget(null); last.render(renderer);
     frames++;
     if (t - since > 500) {

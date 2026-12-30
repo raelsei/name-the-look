@@ -1,5 +1,5 @@
-Anybody
-Copyright 2020 The Anybody Project Authors (https://github.com/Etcetera-Type-Co/Anybody)
+Gabarito
+Copyright 2023 The Gabarito Project Authors (https://github.com/naipefoundry/gabarito)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:

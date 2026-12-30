@@ -1,13 +1,14 @@
 ---
 import '../styles/site.css';
-import anybody from '../fonts/anybody.woff2?url';
+import gabarito from '../fonts/gabarito.woff2?url';
 import { base, pages, repo } from '../guide.js';
-const { title, description, image, edit, tint } = Astro.props;
-const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238e8c87' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23ff7a1a' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23fff' d='M14.500 0h3v32h-3z'/%3E%3C/svg%3E";
+const { title, description, image, edit, dock = true } = Astro.props;
+const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23b9cec7'/%3E%3Cpath fill='%23d4402a' d='M16 0h8a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-8z'/%3E%3Cpath fill='%23fff' d='M14.500 0h3v32h-3z'/%3E%3C/svg%3E";
 const here = Astro.url.pathname;
+const guides = pages.filter(p => p.entry), now = href => here === href ? 'page' : undefined;
 ---
 <!doctype html>
-<html lang="en" style={tint && `--tint:${tint}`}>
+<html lang="en" data-time="day">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,26 +21,35 @@ const here = Astro.url.pathname;
   {image && <meta property="og:image" content={new URL(image, Astro.site)}>}
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href={icon}>
-  <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={gabarito} as="font" type="font/woff2" crossorigin>
+  <script is:inline>try { document.documentElement.dataset.time = JSON.parse(localStorage.getItem('look-time')) || (matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day'); } catch { /* keep day */ }</script>
 </head>
-<body>
+<body class:list={{ docked: dock }}>
   <a class="skip" href="#main">Skip to the content</a>
   <header>
-    <a class="brand" href={base}>Name the look</a>
-    <div class="tools">
-      <a href={`${base}live/`} aria-current={here === `${base}live/` ? 'page' : undefined}>Try it live</a>
-      <a href={`${base}list/`} aria-current={here === `${base}list/` ? 'page' : undefined}>My list <b id="amount" hidden></b></a>
-      <button type="button" id="search" aria-haspopup="dialog" hidden>Search <kbd>/</kbd></button>
-    </div>
-    <nav aria-label="Guide">
-      {pages.map(p => <a href={p.href} aria-current={p.href === here ? 'page' : undefined}>{p.title}</a>)}
+    <a class="brand" href={base}><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="a"/><path class="b" d="M16 0h8a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8h-8z"/><path fill="#fff" d="M14.500 0h3v32h-3z"/></svg>Name the look</a>
+    <nav aria-label="Main">
+      <a href={`${base}#find`}>Techniques</a>
+      <a href={`${base}live/`} aria-current={now(`${base}live/`)}>Live</a>
+      <a href={`${base}styles/`} aria-current={now(`${base}styles/`)}>Styles</a>
+      <details class="menu"><summary>Guides</summary><ul>{guides.map(p => <li><a href={p.href} aria-current={now(p.href)}><strong>{p.title}</strong>{p.line}</a></li>)}</ul></details>
+      <a href={`${base}list/`} aria-current={now(`${base}list/`)}>My list</a>
     </nav>
+    <div class="tools" hidden>
+      <button type="button" id="time" aria-label="Night colours" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="sun"><circle cx="12" cy="12" r="4.500"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></g><path class="moon" d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg></button>
+      <button type="button" id="search" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 21 21"/></svg>Search <kbd>/</kbd></button>
+    </div>
   </header>
   <main id="main" tabindex="-1"><slot /></main>
   <footer>
     <a href={`${base}#find`}>All techniques</a>
     <a href={edit ? `${repo}/edit/main/${edit}` : repo}>{edit ? 'Edit this page on GitHub' : 'Source on GitHub'}</a>
   </footer>
+  {dock && <aside class="dock" id="dock" aria-label="My list" hidden>
+    <ul id="slots"></ul>
+    <p id="dock-hint">Press + on a technique to collect it here.</p>
+    <a class="btn" id="dock-go" href={`${base}list/`} hidden>Get the request</a>
+  </aside>}
   <dialog id="finder" aria-label="Search">
     <form method="dialog">
       <input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search techniques and pages" placeholder="What looks wrong?" autocomplete="off" spellcheck="false">

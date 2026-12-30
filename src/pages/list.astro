@@ -6,12 +6,12 @@ const moods = pages.find(p => p.slug === 'moods').entry.body.split('\n## ').slic
   .map(m => ({ name: m.split('\n')[0], slugs: [...new Set([...m.matchAll(/terms\/\d+-([a-z0-9-]+)\.md/g)].map(x => x[1]))] })).filter(m => m.slugs.length > 2);
 const kits = [{ name: 'Only one day', slugs: ['environment-light', 'tone-mapping', 'ambient-occlusion', 'aerial-perspective', 'colour-palette'] }, ...moods, { name: 'Make it faster', slugs: ['frame-budget', 'draw-calls', 'occlusion-culling', 'render-scale', 'shadow-budget', 'level-of-detail'] }];
 ---
-<Page title="My list: Name the look" description="Collect the techniques your game needs and get one request for your AI, with every step in the right order.">
+<Page title="My list: Name the look" description="Collect the techniques your game needs and get one request for your AI, with every step in the right order." dock={false}>
   <div class="builder" id="builder">
     <div class="pick">
       <h1>My list</h1>
       <p class="lead" id="hint">Collect what your game needs. You get one request for your AI, with the steps in the right order.</p>
-      <p class="shared" id="shared" hidden>Someone sent you this list. <button type="button" class="solid" id="keep">Add it to mine</button> <a href={`${base}list/`}>Show my own list</a></p>
+      <p class="shared" id="shared" hidden>Someone sent you this list. <button type="button" class="btn" id="keep">Add it to mine</button> <a href={`${base}list/`}>Show my own list</a></p>
       <ol id="steps"></ol>
       <h2>Start from a ready list</h2>
       <p class="kits">{kits.map(k => <button type="button" data-kit={k.slugs.join()}>{k.name}</button>)}</p>
@@ -19,7 +19,7 @@ const kits = [{ name: 'Only one day', slugs: ['environment-light', 'tone-mapping
     </div>
     <div class="result say" id="result" hidden>
       <div class="options">
-        <label>My game is made with <select id="engine"><option value="">something else</option><option>Godot</option><option>three.js</option><option>Blender</option></select></label>
+        <label>My game is made with <select id="engine"><option value="">Something else</option><option>Godot</option><option>three.js</option><option>Blender</option></select></label>
         <label>Keep it at <select id="fps"><option>30</option><option selected>60</option><option>90</option><option>120</option></select> frames per second</label>
       </div>
       <pre id="prompt" tabindex="0"></pre>

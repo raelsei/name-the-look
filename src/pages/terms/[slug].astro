@@ -1,25 +1,24 @@
 ---
 import { render } from 'astro:content';
-import sharp from 'sharp';
 import Compare from '../../components/Compare.astro';
 import Tile from '../../components/Tile.astro';
 import Page from '../../layouts/Page.astro';
 import { live } from '../../live/list.js';
 import { base, picture, terms } from '../../guide.js';
 
-export const getStaticPaths = () => terms.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: [terms[(i + 1) % terms.length], terms[(i + 2) % terms.length]] } }));
+export const getStaticPaths = () => terms.map((t, i) => ({ params: { slug: t.slug }, props: { t, next: [1, 2, 3, 4].map(n => terms[(i + n) % terms.length]) } }));
 const { t, next } = Astro.props;
 const { Content } = await render(t.entry);
-// The page takes its colour from its own picture.
-const { channels } = await sharp(`src/pictures/${t.slug}-after.webp`).stats();
-const tint = `rgb(${channels.slice(0, 3).map(c => Math.round(c.mean)).join(' ')})`;
+const cost = { Low: 'Low', Medium: 'Medium', High: 'High. Offer a setting to switch it off.', 'Saves time': 'None. It makes the game faster.' }[t.cost];
 ---
-<Page title={`${t.name}: Name the look`} description={`${t.sees} ${t.entry.body.split('\n').find(Boolean)}`} image={picture(t.slug, 'after').src} edit={`src/content/terms/${t.entry.id}.md`} tint={tint}>
+<Page title={`${t.name}: Name the look`} description={`${t.sees} ${t.entry.body.split('\n').find(Boolean)}`} image={picture(t.slug, 'after').src} edit={`src/content/terms/${t.entry.id}.md`}>
   <Compare term={t} />
-  <div class="act" data-slug={t.slug} data-name={t.name}>{live.some(l => l.slug === t.slug) && <a class="solid" href={`${base}live/#only=${t.slug}`}>See it in the live scene</a>}</div>
-  <article class="term say">
-    <Content />
-    <p class="cost"><strong>Cost:</strong> {{ Low: 'low', Medium: 'medium', High: 'high. Offer a setting to switch it off.', 'Saves time': 'none. It makes the game faster.' }[t.cost]}</p>
-  </article>
-  <nav class="next" aria-label="Next techniques">{next.map(term => <Tile term={term} />)}</nav>
+  <div class="sheet">
+    <article class="term say"><Content /></article>
+    <div class="card" data-slug={t.slug} data-name={t.name}>
+      <dl><dt>Cost</dt><dd>{cost}</dd><dt>Chapter</dt><dd><a href={`${base}#find`}>{t.chapter}</a></dd></dl>
+      {live.some(l => l.slug === t.slug) && <a class="btn quiet" href={`${base}live/#only=${t.slug}`}>See it in the live scene</a>}
+    </div>
+  </div>
+  <nav class="next" aria-label="Next techniques"><h2>Next in the guide</h2><div class="wall">{next.map(term => <Tile term={term} />)}</div></nav>
 </Page>

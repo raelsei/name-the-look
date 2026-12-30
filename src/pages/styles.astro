@@ -15,7 +15,7 @@ const all = await Promise.all(styles.map(async s => ({ ...s, Content: (await ren
           <Image src={stylePicture(s.slug)} alt={`A village by a river, drawn as ${s.name.toLowerCase()}`} widths={[750, 1376]} sizes="100vw" loading={i ? 'lazy' : 'eager'} />
           <div class="about"><h2>{s.name}</h2><p class="lead">{s.what}</p><Content /></div>
         </div>
-        <label for={s.slug}>{s.name}</label>
+        <label for={s.slug}><Image src={stylePicture(s.slug)} alt="" width={220} height={130} /><span>{s.name}</span></label>
       </Fragment>
     ))}
   </form>

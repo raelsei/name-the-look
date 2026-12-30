@@ -74,7 +74,7 @@ function dress(options, { kind = 'stone', sway = '', extra = {} } = {}) {
         gSnow = uSnow * smoothstep(.35, .62, vUpN.y + (gHeight - .5) * .5) * smoothstep(.02, .3, vW.y);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.86, .9, .97), gSnow);`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-        roughnessFactor = mix(roughnessFactor, clamp(roughnessFactor + (gHeight - .62) * 1.25, .16, 1.), uRough);
+        roughnessFactor = mix(.4, clamp(roughnessFactor + (gHeight - .62) * 1.25, .16, 1.), uRough);
         roughnessFactor = mix(roughnessFactor, .32, shore * uRough);
         roughnessFactor = mix(roughnessFactor, .08 + .3 * smoothstep(.4, .62, gHeight), gWet);
         roughnessFactor = mix(roughnessFactor, .75, gSnow);`)
