@@ -1,0 +1,35 @@
+---
+import Compare from '../components/Compare.astro';
+import Tile from '../components/Tile.astro';
+import Page from '../layouts/Page.astro';
+import { chapters } from '../chapters.js';
+import { base, pages, picture, terms } from '../guide.js';
+const hero = terms.find(t => t.slug === 'volumetric-fog');
+const lead = { ...hero, sees: '“Make it look better.”', name: '“Add volumetric fog.”' };
+const tries = ['flat', 'plastic', 'float', 'water', 'slow', 'flicker'];
+---
+<Page title="Name the look: 68 techniques for better game graphics" description="Say what looks wrong and find the technique that fixes it. 68 game graphics techniques, each with a before and after picture and a request you can give to an AI." image={picture(hero.slug, 'after').src}>
+  <div class="hero"><Compare term={lead} Tag="p" /></div>
+  <div class="intro">
+    <h1>An AI can fix your game’s graphics once you know the word for it.</h1>
+    <p>Here are {terms.length} of those words. Each one has a picture without it and with it, a request you can copy, and where to find it in Godot, three.js and Blender.</p>
+  </div>
+  <section id="find">
+    <div class="ask">
+      <label for="look">What looks wrong?</label>
+      <input id="look" type="search" autocomplete="off" spellcheck="false">
+      <p class="tries">Try {tries.map(t => <button type="button" data-try={t}>{t}</button>)}</p>
+      <p id="count" role="status"></p>
+    </div>
+    {Object.entries(chapters).map(([name, line]) => (
+      <section class="chapter">
+        <h2>{name}</h2><p>{line}</p>
+        <div class="wall">{terms.filter(t => t.chapter === name).map(term => <Tile term={term} />)}</div>
+      </section>
+    ))}
+  </section>
+  <section class="more">
+    <h2>Before you start</h2>
+    <ul>{pages.map(p => <li><a href={p.href}><strong>{p.title}</strong> {p.line}</a></li>)}</ul>
+  </section>
+</Page>

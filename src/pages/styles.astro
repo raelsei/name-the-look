@@ -1,0 +1,32 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import { base, stylePicture, styles } from '../guide.js';
+const all = await Promise.all(styles.map(async s => ({ ...s, Content: (await render(s.entry)).Content })));
+---
+<Page title="Art styles: Name the look" description="The same game scene in twelve art styles, with how each one is made, what it fits and how much work it is." image={stylePicture('realistic').src} edit="src/content/styles">
+  <h1 class="sr">Art styles</h1>
+  <form class="styles" aria-label="Art style">
+    {all.map(({ Content, ...s }, i) => (
+      <Fragment>
+        <input type="radio" name="style" id={s.slug} checked={i === 0}>
+        <div class="style">
+          <Image src={stylePicture(s.slug)} alt={`A village by a river, drawn as ${s.name.toLowerCase()}`} widths={[750, 1376]} sizes="100vw" loading={i ? 'lazy' : 'eager'} />
+          <div class="about"><h2>{s.name}</h2><p class="lead">{s.what}</p><Content /></div>
+        </div>
+        <label for={s.slug}>{s.name}</label>
+      </Fragment>
+    ))}
+  </form>
+  <article class="text">
+    <h2>How to choose</h2>
+    <ul>
+      <li><strong>Start from what you can finish.</strong> A simple style with every object done beats a realistic one with half of them missing.</li>
+      <li><strong>Think of movement.</strong> A style that looks good in a still picture can be hard to read when twenty things move.</li>
+      <li><strong>Write three rules and keep them.</strong> For example: no pure black, no texture smaller than a hand, orange only for things you can use. Give the same rules to your AI in every request.</li>
+      <li><strong>Test it on three things:</strong> a character, a room and the interface. If one of them fights the style, change the style now.</li>
+    </ul>
+    <p>The techniques behind these styles are in the <a href={`${base}#find`}>Style chapter</a>.</p>
+  </article>
+</Page>

@@ -1,0 +1,19 @@
+---
+// Two pictures of the same scene. A native slider on top moves the line between them.
+import { Image } from 'astro:assets';
+import { picture } from '../guide.js';
+const { term, Tag = 'h1', eager = true } = Astro.props;
+const set = { widths: [750, 1600], sizes: '100vw', loading: eager ? 'eager' : 'lazy' };
+---
+<section class="compare" data-compare>
+  <div class="frame">
+    <Image src={picture(term.slug, 'before')} alt={`Without: ${term.before}`} {...set} />
+    <Image class="with" src={picture(term.slug, 'after')} alt={`With: ${term.after}`} {...set} />
+    <span class="line" aria-hidden="true"><svg viewBox="0 0 44 44"><path d="M17 14l-8 8 8 8M27 14l8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <input type="range" min="0" max="100" value="50" aria-label={`Compare without and with ${term.name}`}>
+  </div>
+  <div class="words">
+    <p class="sees">{term.sees}</p>
+    <Tag class="name">{term.name}</Tag>
+  </div>
+</section>

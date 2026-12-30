@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import { fixLinks, pages } from '../guide.js';
+export const getStaticPaths = () => pages.filter(p => p.entry).map(p => ({ params: { page: p.slug }, props: { p } }));
+const { p } = Astro.props;
+const html = fixLinks(p.entry.rendered.html);
+---
+<Page title={`${p.title}: Name the look`} description={p.line} edit={`src/content/guide/${p.entry.id}.md`}>
+  <article class="text say">
+    <h1>{p.title}</h1>
+    <p class="lead">{p.line}</p>
+    <Fragment set:html={html} />
+  </article>
+</Page>

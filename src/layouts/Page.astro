@@ -1,0 +1,40 @@
+---
+import '../styles/site.css';
+import anybody from '../fonts/anybody.woff2?url';
+import { base, pages, repo } from '../guide.js';
+const { title, description, image, edit, tint } = Astro.props;
+const icon = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%238e8c87' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23ff7a1a' d='M16 0h16v32H16z'/%3E%3Cpath fill='%23fff' d='M14.500 0h3v32h-3z'/%3E%3C/svg%3E";
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en" style={tint && `--tint:${tint}`}>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={new URL(here, Astro.site)}>
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:type" content="website">
+  {image && <meta property="og:image" content={new URL(image, Astro.site)}>}
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href={icon}>
+  <link rel="preload" href={anybody} as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+  <header>
+    <a class="brand" href={base}>Name the look</a>
+    <nav aria-label="Guide">
+      {pages.map(p => <a href={p.href} aria-current={p.href === here ? 'page' : undefined}>{p.title}</a>)}
+    </nav>
+  </header>
+  <main id="main" tabindex="-1"><slot /></main>
+  <footer>
+    <a href={`${base}#find`}>All techniques</a>
+    <a href={edit ? `${repo}/edit/main/${edit}` : repo}>{edit ? 'Edit this page on GitHub' : 'Source on GitHub'}</a>
+  </footer>
+  <script>import '../site.js';</script>
+</body>
+</html>

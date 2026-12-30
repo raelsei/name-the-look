@@ -1,0 +1,14 @@
+---
+import { Image } from 'astro:assets';
+import { picture } from '../guide.js';
+const { term } = Astro.props;
+const set = { widths: [420, 750, 1344], sizes: '(max-width: 700px) 100vw, 50vw', alt: '' };
+---
+<a class="tile" href={term.href} data-words={`${term.name} ${term.sees}`.toLowerCase()}>
+  <span class="frame">
+    <Image src={picture(term.slug, 'before')} {...set} />
+    <Image class="with" src={picture(term.slug, 'after')} {...set} />
+  </span>
+  <span class="sees">{term.sees}</span>
+  <strong class="name">{term.name}</strong>
+</a>
