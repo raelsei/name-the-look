@@ -26,6 +26,11 @@ const here = Astro.url.pathname;
   <a class="skip" href="#main">Skip to the content</a>
   <header>
     <a class="brand" href={base}>Name the look</a>
+    <div class="tools">
+      <a href={`${base}live/`} aria-current={here === `${base}live/` ? 'page' : undefined}>Try it live</a>
+      <a href={`${base}list/`} aria-current={here === `${base}list/` ? 'page' : undefined}>My list <b id="amount" hidden></b></a>
+      <button type="button" id="search" aria-haspopup="dialog" hidden>Search <kbd>/</kbd></button>
+    </div>
     <nav aria-label="Guide">
       {pages.map(p => <a href={p.href} aria-current={p.href === here ? 'page' : undefined}>{p.title}</a>)}
     </nav>
@@ -35,6 +40,14 @@ const here = Astro.url.pathname;
     <a href={`${base}#find`}>All techniques</a>
     <a href={edit ? `${repo}/edit/main/${edit}` : repo}>{edit ? 'Edit this page on GitHub' : 'Source on GitHub'}</a>
   </footer>
+  <dialog id="finder" aria-label="Search">
+    <form method="dialog">
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="hits" aria-label="Search techniques and pages" placeholder="What looks wrong?" autocomplete="off" spellcheck="false">
+      <button aria-label="Close search">Close</button>
+    </form>
+    <ul id="hits" role="listbox" aria-label="Results"></ul>
+    <p id="nothing" role="status"></p>
+  </dialog>
   <script>import '../site.js';</script>
 </body>
 </html>

@@ -1,7 +1,10 @@
 ---
+import { Image } from 'astro:assets';
+import cover from '../pictures/live.webp';
 import Compare from '../components/Compare.astro';
 import Tile from '../components/Tile.astro';
 import Page from '../layouts/Page.astro';
+import { live } from '../live/list.js';
 import { chapters } from '../chapters.js';
 import { base, pages, picture, terms } from '../guide.js';
 const hero = terms.find(t => t.slug === 'volumetric-fog');
@@ -14,15 +17,21 @@ const tries = ['flat', 'plastic', 'float', 'water', 'slow', 'flicker'];
     <h1>An AI can fix your game’s graphics once you know the word for it.</h1>
     <p>Here are {terms.length} of those words. Each one has a picture without it and with it, a request you can copy, and where to find it in Godot, three.js and Blender.</p>
   </div>
+  <section class="doors">
+    <a class="door live" href={`${base}live/`}><Image src={cover} alt="The same hut by a lake at evening, at night, in snow and as a cartoon" widths={[750, 1376]} sizes="(max-width: 799px) 100vw, 62vw" loading="lazy" /><strong>Try it live</strong><span>A real 3D scene. Switch {live.length} techniques on and off and watch the picture change.</span></a>
+    <a class="door list" href={`${base}list/`}><strong>Build your list</strong><span>Pick what your game needs. Get one request for your AI, in the right order.</span></a>
+  </section>
   <section id="find">
     <div class="ask">
       <label for="look">What looks wrong?</label>
       <input id="look" type="search" autocomplete="off" spellcheck="false">
       <p class="tries">Try {tries.map(t => <button type="button" data-try={t}>{t}</button>)}</p>
+      <fieldset class="filter"><legend>Cost</legend>{[['', 'Any'], ['Low', 'Low'], ['Medium', 'Medium'], ['High', 'High'], ['Saves time', 'Makes it faster']].map(([v, l]) => <label><input type="radio" name="cost" value={v} checked={!v}><span>{l}</span></label>)}</fieldset>
+      <nav class="jump" aria-label="Chapters">{Object.keys(chapters).map(c => <a href={`#${c.toLowerCase().replaceAll(' ', '-')}`}>{c}</a>)}</nav>
       <p id="count" role="status"></p>
     </div>
     {Object.entries(chapters).map(([name, line]) => (
-      <section class="chapter">
+      <section class="chapter" id={name.toLowerCase().replaceAll(' ', '-')}>
         <h2>{name}</h2><p>{line}</p>
         <div class="wall">{terms.filter(t => t.chapter === name).map(term => <Tile term={term} />)}</div>
       </section>

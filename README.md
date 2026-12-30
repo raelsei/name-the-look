@@ -8,7 +8,13 @@
 
 100 techniques for better and faster game graphics. Each one has a before and after picture, a request you can copy, the setting names in Godot, three.js and Blender, and the usual mistake.
 
-**[Open the guide](https://koray.dev/name-the-look/)**: drag the line across each picture, or type what looks wrong and find the technique.
+**[Open the guide](https://koray.dev/name-the-look/)**
+
+- **[Try it live](https://koray.dev/name-the-look/live/):** a real 3D scene in your browser. Switch 37 techniques on and off, change the time of day, and compare with and without.
+- **[Build your list](https://koray.dev/name-the-look/list/):** pick what your game needs and your engine. You get one request for your AI, with the steps in the right order.
+- **Search from any page:** press `/` and type what looks wrong.
+
+[![The same hut by a lake at evening, at night, in snow and as a cartoon](src/pictures/live.webp)](https://koray.dev/name-the-look/live/)
 
 ## Techniques
 
