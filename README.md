@@ -6,7 +6,7 @@
 |---|---|
 | ![A dark cathedral with clear air](src/pictures/volumetric-fog-before.webp) | ![The same cathedral with shafts of sunlight](src/pictures/volumetric-fog-after.webp) |
 
-112 techniques for better and faster game graphics. Each one has a before and after picture, a request you can copy, the setting names in Godot, three.js and Blender, and the usual mistake.
+116 techniques for better and faster game graphics. Each one has a before and after picture, a request you can copy, the setting names in Godot, three.js and Blender, and the usual mistake.
 
 **[Open the guide](https://koray.dev/name-the-look/)**
 
@@ -28,7 +28,7 @@
 
 **Motion:** [Particles](src/content/terms/41-particles.md), [Soft particles](src/content/terms/42-soft-particles.md), [Trails](src/content/terms/43-trails.md), [Wind sway](src/content/terms/44-wind.md), [Squash and stretch](src/content/terms/45-squash-and-stretch.md), [Motion blur](src/content/terms/46-motion-blur.md), [Screen shake](src/content/terms/47-screen-shake.md), [Ambient life](src/content/terms/96-ambient-life.md), [Foot placement](src/content/terms/97-foot-ik.md), [Cloth and secondary motion](src/content/terms/98-cloth.md), [Facial expressions](src/content/terms/102-facial-expressions.md), [Animation blending](src/content/terms/103-animation-blending.md), [Ragdoll](src/content/terms/104-ragdoll.md), [Hit stop](src/content/terms/105-hit-stop.md), [Destruction](src/content/terms/106-destruction.md)
 
-**Camera:** [Depth of field](src/content/terms/48-depth-of-field.md), [Field of view](src/content/terms/49-field-of-view.md), [Composition](src/content/terms/50-composition.md), [Bloom](src/content/terms/51-bloom.md), [Tone mapping](src/content/terms/52-tone-mapping.md), [Colour grading](src/content/terms/53-colour-grading.md), [Exposure](src/content/terms/54-exposure.md), [Vignette, grain and fringing](src/content/terms/55-film-effects.md), [Camera follow](src/content/terms/99-camera-follow.md)
+**Camera:** [Depth of field](src/content/terms/48-depth-of-field.md), [Field of view](src/content/terms/49-field-of-view.md), [Composition](src/content/terms/50-composition.md), [Bloom](src/content/terms/51-bloom.md), [Tone mapping](src/content/terms/52-tone-mapping.md), [Colour grading](src/content/terms/53-colour-grading.md), [Exposure](src/content/terms/54-exposure.md), [Vignette, grain and fringing](src/content/terms/55-film-effects.md), [Camera follow](src/content/terms/99-camera-follow.md), [See-through walls](src/content/terms/113-see-through-walls.md), [Lock-on camera](src/content/terms/114-lock-on-camera.md), [Dead zone](src/content/terms/115-camera-dead-zone.md), [Camera blend](src/content/terms/116-camera-blend.md)
 
 **Style:** [Toon shading](src/content/terms/56-toon-shading.md), [Outlines](src/content/terms/57-outlines.md), [Pixelated 3D](src/content/terms/58-pixel-art-3d.md), [Dithering](src/content/terms/59-dithering.md), [Limited palette](src/content/terms/60-colour-palette.md), [Low poly](src/content/terms/61-low-poly.md)
 
