@@ -69,3 +69,10 @@ node --test
 ```
 
 Text and code: [MIT](LICENSE). Fonts: [SIL Open Font License](public/OFL.txt). Pictures: made with Gemini, not taken from any engine.
+
+## The other guides
+
+- [One more go](https://koray.dev/one-more-go/): why people keep playing
+- [Walk this way](https://koray.dev/walk-this-way/): maps, levels and characters
+- [Loud and clear](https://koray.dev/loud-and-clear/): sound, interface and accessibility
+- [Fix my game](https://github.com/raelsei/fix-my-game): one skill for your AI that uses all four
